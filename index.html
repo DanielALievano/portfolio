@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Daniel Alievano – Full-Stack Developer Portfolio"
+    />
+    <meta name="author" content="Daniel Alievano" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Daniel Alievano | Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Full-Stack Developer building modern web experiences."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://danielalievano.dev" />
+    <meta property="og:image" content="./assets/images/og-preview.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daniel Alievano | Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer building modern web experiences."
+    />
+
+    <title>Daniel Alievano | Developer Portfolio</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  </head>
+  <body>
+    <!-- ============================
+         NAVIGATION
+    ============================= -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#home" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>DA<span class="logo-bracket">/&gt;</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+          <a href="./assets/resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">
+            Resume
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ============================
+           HERO SECTION
+      ============================= -->
+      <section class="hero section" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <p class="hero-greeting animate-fade-up">Hi, my name is</p>
+            <h1 class="hero-name animate-fade-up delay-1">Daniel Alievano.</h1>
+            <h2 class="hero-tagline animate-fade-up delay-2">
+              I build things for the web.
+            </h2>
+            <p class="hero-description animate-fade-up delay-3">
+              I'm a full-stack developer specializing in building exceptional
+              digital experiences. Currently focused on crafting accessible,
+              human-centered products.
+            </p>
+            <div class="hero-cta animate-fade-up delay-4">
+              <a href="#projects" class="btn btn-primary">View My Work</a>
+              <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+          </div>
+
+          <div class="hero-visual animate-fade-left delay-2">
+            <div class="code-block">
+              <div class="code-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="code-filename">portfolio.js</span>
+              </div>
+              <pre class="code-content"><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = {
+  <span class="code-prop">name</span>: <span class="code-string">'Daniel Alievano'</span>,
+  <span class="code-prop">role</span>: <span class="code-string">'Full-Stack Developer'</span>,
+  <span class="code-prop">location</span>: <span class="code-string">'Your City, State'</span>,
+  <span class="code-prop">skills</span>: [
+    <span class="code-string">'React'</span>, <span class="code-string">'Node.js'</span>,
+    <span class="code-string">'TypeScript'</span>, <span class="code-string">'Python'</span>
+  ],
+  <span class="code-prop">openToWork</span>: <span class="code-bool">true</span>
+};</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+          <a href="#about" aria-label="Scroll to about">
+            <div class="scroll-mouse">
+              <div class="scroll-dot"></div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================
+           ABOUT SECTION
+      ============================= -->
+      <section class="about section" id="about">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="section-number">01.</span> About Me
+          </h2>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                Hello! I'm Daniel, a developer passionate about creating things
+                that live on the internet. My interest in web development started
+                back in <!-- YEAR --> when I decided to tinker with custom themes —
+                turns out hacking together code taught me a lot about HTML &amp; CSS!
+              </p>
+              <p>
+                Fast-forward to today, and I've had the privilege of working on a
+                variety of projects ranging from <!-- description of past work -->.
+                My main focus these days is building accessible, inclusive products
+                and digital experiences.
+              </p>
+              <p>
+                When I'm not at the computer, I'm usually
+                <!-- hobbies/interests -->.
+              </p>
+
+              <p class="about-currently">
+                <strong>Currently:</strong> Open to full-time opportunities and
+                freelance projects.
+              </p>
+            </div>
+
+            <div class="about-image-wrapper">
+              <div class="about-image-container">
+                <img
+                  src="./assets/images/profile.jpg"
+                  alt="Daniel Alievano"
+                  class="about-image"
+                  loading="lazy"
+                />
+                <div class="about-image-overlay"></div>
+              </div>
+              <div class="about-image-frame"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           SKILLS SECTION
+      ============================= -->
+      <section class="skills section" id="skills">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="section-number">02.</span> Skills &amp; Technologies
+          </h2>
+
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fa-solid fa-code"></i> Frontend
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <i class="fa-brands fa-html5"></i> HTML5
+                </li>
+                <li class="skill-item">
+                  <i class="fa-brands fa-css3-alt"></i> CSS3 / Sass
+                </li>
+                <li class="skill-item">
+                  <i class="fa-brands fa-js"></i> JavaScript (ES6+)
+                </li>
+                <li class="skill-item">
+                  <i class="fa-brands fa-react"></i> React
+                </li>
+                <li class="skill-item">
+                  <i class="fa-solid fa-wind"></i> Tailwind CSS
+                </li>
+                <li class="skill-item">TypeScript</li>
+                <li class="skill-item">Next.js</li>
+              </ul>
+            </div>
+
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fa-solid fa-server"></i> Backend
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <i class="fa-brands fa-node-js"></i> Node.js
+                </li>
+                <li class="skill-item">Express.js</li>
+                <li class="skill-item">
+                  <i class="fa-brands fa-python"></i> Python
+                </li>
+                <li class="skill-item">REST APIs</li>
+                <li class="skill-item">GraphQL</li>
+                <li class="skill-item">PostgreSQL</li>
+                <li class="skill-item">MongoDB</li>
+              </ul>
+            </div>
+
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fa-solid fa-toolbox"></i> Tools &amp; DevOps
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <i class="fa-brands fa-git-alt"></i> Git &amp; GitHub
+                </li>
+                <li class="skill-item">
+                  <i class="fa-brands fa-docker"></i> Docker
+                </li>
+                <li class="skill-item">
+                  <i class="fa-brands fa-aws"></i> AWS
+                </li>
+                <li class="skill-item">CI/CD Pipelines</li>
+                <li class="skill-item">Vercel / Netlify</li>
+                <li class="skill-item">Linux / Bash</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tech logos strip -->
+          <div class="tech-strip">
+            <div class="tech-strip-inner">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">TypeScript</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Docker</span>
+              <span class="tech-badge">AWS</span>
+              <span class="tech-badge">Next.js</span>
+              <span class="tech-badge">GraphQL</span>
+              <span class="tech-badge">Tailwind</span>
+              <!-- Duplicate for infinite scroll -->
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">TypeScript</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Docker</span>
+              <span class="tech-badge">AWS</span>
+              <span class="tech-badge">Next.js</span>
+              <span class="tech-badge">GraphQL</span>
+              <span class="tech-badge">Tailwind</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           PROJECTS SECTION
+      ============================= -->
+      <section class="projects section" id="projects">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="section-number">03.</span> Featured Projects
+          </h2>
+
+          <!-- Featured Projects (large cards) -->
+          <div class="featured-projects">
+            <!-- Project 1 -->
+            <article class="project-card featured">
+              <div class="project-image-wrapper">
+                <img
+                  src="./assets/images/project-1.png"
+                  alt="Project One Screenshot"
+                  class="project-image"
+                  loading="lazy"
+                />
+                <div class="project-image-overlay">
+                  <a
+                    href="#"
+                    class="project-link-icon"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="View live demo"
+                  >
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="project-link-icon"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="View source code"
+                  >
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="project-info">
+                <p class="project-label">Featured Project</p>
+                <h3 class="project-title">Project One Title</h3>
+                <div class="project-description-card">
+                  <p>
+                    A brief, compelling description of what this project does,
+                    the problem it solves, and why it's impressive. Keep it to
+                    2-3 sentences max.
+                  </p>
+                </div>
+                <ul class="project-tech-list">
+                  <li>React</li>
+                  <li>Node.js</li>
+                  <li>PostgreSQL</li>
+                  <li>AWS</li>
+                </ul>
+                <div class="project-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                  <a href="#" target="_blank" rel="noopener" aria-label="Live Demo">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 (reversed) -->
+            <article class="project-card featured reverse">
+              <div class="project-image-wrapper">
+                <img
+                  src="./assets/images/project-2.png"
+                  alt="Project Two Screenshot"
+                  class="project-image"
+                  loading="lazy"
+                />
+                <div class="project-image-overlay">
+                  <a href="#" class="project-link-icon" target="_blank" rel="noopener" aria-label="View live demo">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="#" class="project-link-icon" target="_blank" rel="noopener" aria-label="View source code">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="project-info">
+                <p class="project-label">Featured Project</p>
+                <h3 class="project-title">Project Two Title</h3>
+                <div class="project-description-card">
+                  <p>
+                    Another great project description here. Highlight the
+                    impact, scale, or unique technical challenge you overcame.
+                  </p>
+                </div>
+                <ul class="project-tech-list">
+                  <li>Next.js</li>
+                  <li>TypeScript</li>
+                  <li>Prisma</li>
+                  <li>Vercel</li>
+                </ul>
+                <div class="project-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                  <a href="#" target="_blank" rel="noopener" aria-label="Live Demo">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Other Projects (small cards) -->
+          <h3 class="other-projects-title">Other Noteworthy Projects</h3>
+          <div class="other-projects-grid">
+            <!-- Repeat this card as needed -->
+            <article class="project-card-small">
+              <div class="project-card-header">
+                <i class="fa-solid fa-folder-open card-folder-icon"></i>
+                <div class="project-card-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                  <a href="#" target="_blank" rel="noopener" aria-label="Live">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="card-title">Project Name</h3>
+              <p class="card-description">
+                Short description of this project — what it does and what
+                makes it interesting or useful.
+              </p>
+              <ul class="card-tech-list">
+                <li>React</li>
+                <li>Firebase</li>
+                <li>Tailwind</li>
+              </ul>
+            </article>
+
+            <article class="project-card-small">
+              <div class="project-card-header">
+                <i class="fa-solid fa-folder-open card-folder-icon"></i>
+                <div class="project-card-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                  <a href="#" target="_blank" rel="noopener" aria-label="Live">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="card-title">CLI Tool</h3>
+              <p class="card-description">
+                A command-line utility that automates repetitive development
+                tasks and saves hours of manual work per week.
+              </p>
+              <ul class="card-tech-list">
+                <li>Python</li>
+                <li>Click</li>
+                <li>Rich</li>
+              </ul>
+            </article>
+
+            <article class="project-card-small">
+              <div class="project-card-header">
+                <i class="fa-solid fa-folder-open card-folder-icon"></i>
+                <div class="project-card-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                  <a href="#" target="_blank" rel="noopener" aria-label="Live">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="card-title">API Service</h3>
+              <p class="card-description">
+                A RESTful API with authentication, rate limiting, and
+                comprehensive documentation for third-party integrations.
+              </p>
+              <ul class="card-tech-list">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>JWT</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           EXPERIENCE SECTION
+      ============================= -->
+      <section class="experience section" id="experience">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="section-number">04.</span> Experience
+          </h2>
+
+          <div class="experience-layout">
+            <!-- Tab list -->
+            <div class="exp-tabs" role="tablist">
+              <button
+                class="exp-tab active"
+                role="tab"
+                aria-selected="true"
+                data-tab="company-1"
+              >
+                Company One
+              </button>
+              <button
+                class="exp-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="company-2"
+              >
+                Company Two
+              </button>
+              <button
+                class="exp-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="company-3"
+              >
+                Freelance
+              </button>
+              <div class="tab-indicator"></div>
+            </div>
+
+            <!-- Tab panels -->
+            <div class="exp-panels">
+              <div class="exp-panel active" id="company-1" role="tabpanel">
+                <h3 class="exp-title">
+                  Software Engineer
+                  <span class="exp-company">
+                    @ <a href="#" target="_blank" rel="noopener">Company One</a>
+                  </span>
+                </h3>
+                <p class="exp-date">January 2024 – Present</p>
+                <ul class="exp-list">
+                  <li>
+                    Built and shipped feature X that improved user retention
+                    by Y%.
+                  </li>
+                  <li>
+                    Led migration of legacy system to modern tech stack,
+                    reducing load times by 40%.
+                  </li>
+                  <li>
+                    Collaborated with design and product teams to deliver
+                    accessible, responsive UI components.
+                  </li>
+                  <li>
+                    Mentored 2 junior developers and conducted code reviews
+                    to maintain code quality standards.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="exp-panel" id="company-2" role="tabpanel">
+                <h3 class="exp-title">
+                  Junior Developer
+                  <span class="exp-company">
+                    @ <a href="#" target="_blank" rel="noopener">Company Two</a>
+                  </span>
+                </h3>
+                <p class="exp-date">June 2022 – December 2023</p>
+                <ul class="exp-list">
+                  <li>
+                    Developed RESTful APIs consumed by mobile and web
+                    clients serving 50k+ users.
+                  </li>
+                  <li>
+                    Implemented CI/CD pipelines using GitHub Actions,
+                    cutting deployment time from 1hr to 8 minutes.
+                  </li>
+                  <li>
+                    Optimized database queries, reducing average API response
+                    time by 60%.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="exp-panel" id="company-3" role="tabpanel">
+                <h3 class="exp-title">
+                  Freelance Developer
+                  <span class="exp-company">@ Self-Employed</span>
+                </h3>
+                <p class="exp-date">2021 – Present</p>
+                <ul class="exp-list">
+                  <li>
+                    Delivered 10+ websites and web applications for small
+                    businesses and startups.
+                  </li>
+                  <li>
+                    Managed full project lifecycle from requirements gathering
+                    to deployment and maintenance.
+                  </li>
+                  <li>
+                    Built e-commerce solutions integrating Stripe, Shopify,
+                    and custom payment flows.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           CONTACT SECTION
+      ============================= -->
+      <section class="contact section" id="contact">
+        <div class="container">
+          <h2 class="section-title centered">
+            <span class="section-number">05.</span> Get In Touch
+          </h2>
+
+          <div class="contact-layout">
+            <div class="contact-info">
+              <p class="contact-description">
+                I'm currently open to new opportunities. Whether you have a
+                question, a project idea, or just want to say hi — my inbox
+                is always open!
+              </p>
+
+              <div class="contact-details">
+                <a href="mailto:Danielsanistheman@gmail.com" class="contact-detail-item">
+                  <i class="fa-solid fa-envelope"></i>
+                  Danielsanistheman@gmail.com
+                </a>
+                <a href="https://github.com/DanielALievano" target="_blank" rel="noopener" class="contact-detail-item">
+                  <i class="fa-brands fa-github"></i>
+                  github.com/DanielALievano
+                </a>
+                <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener" class="contact-detail-item">
+                  <i class="fa-brands fa-linkedin"></i>
+                  linkedin.com/in/your-profile
+                </a>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="name" class="form-label">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Your Name"
+                  required
+                />
+                <span class="form-error" id="name-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="your@email.com"
+                  required
+                />
+                <span class="form-error" id="email-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  class="form-input"
+                  placeholder="Project Inquiry"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-input form-textarea"
+                  placeholder="Tell me about your project..."
+                  rows="5"
+                  required
+                ></textarea>
+                <span class="form-error" id="message-error"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                <span class="btn-text">Send Message</span>
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="btn-loader hidden">
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                </span>
+              </button>
+
+              <div class="form-status" id="form-status"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================
+         FOOTER
+    ============================= -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-social">
+          <a
+            href="https://github.com/DanielALievano"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            class="social-link"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a
+            href="https://linkedin.com/in/your-profile"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            class="social-link"
+          >
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a
+            href="https://twitter.com/your-handle"
+            target="_blank"
+            rel="noopener"
+            aria-label="Twitter / X"
+            class="social-link"
+          >
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a
+            href="mailto:Danielsanistheman@gmail.com"
+            aria-label="Email"
+            class="social-link"
+          >
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+
+        <p class="footer-credit">
+          Designed &amp; Built by
+          <a href="#home">Daniel Alievano</a>
+        </p>
+
+        <p class="footer-copy">
+          &copy; <span id="footer-year"></span> Daniel Alievano. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="./js/main.js"></script>
+    <script src="./js/animations.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-website",
+  "version": "1.0.0",
+  "description": "Daniel Alievano's personal developer portfolio",
+  "author": "Daniel Alievano <Danielsanistheman@gmail.com>",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "npx live-server --port=3000 --open=/ --ignore=node_modules",
+    "start": "npm run dev",
+    "lint:css": "npx stylelint \"css/**/*.css\"",
+    "format": "npx prettier --write ."
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "prettier": "^3.2.5",
+    "stylelint": "^16.2.1",
+    "stylelint-config-standard": "^36.0.0"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": true,
+    "tabWidth": 2,
+    "printWidth": 100,
+    "trailingComma": "es5"
+  }
+}

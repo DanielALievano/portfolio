@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="20" fill="#0a192f"/>
+  <text
+    x="50"
+    y="72"
+    font-family="monospace, Courier New"
+    font-size="62"
+    font-weight="bold"
+    fill="#64ffda"
+    text-anchor="middle"
+    dominant-baseline="auto"
+  >DA</text>
+</svg>
