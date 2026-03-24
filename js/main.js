@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initSmoothScroll();
   initActiveNavLinks();
-  initExperienceTabs();
+  initProjectFilter();
   initContactForm();
   initBackToTop();
   setFooterYear();
@@ -85,8 +85,8 @@ function initThemeToggle() {
     }
   };
 
-  // Apply stored or system preference
-  applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+  // Apply stored preference, or default to light
+  applyTheme(savedTheme || 'light');
 
   btn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
@@ -144,30 +144,23 @@ function initActiveNavLinks() {
 }
 
 /* ========================
-   EXPERIENCE TABS
+   PROJECT FILTER
 ======================== */
-function initExperienceTabs() {
-  const tabs = document.querySelectorAll('.exp-tab');
-  const panels = document.querySelectorAll('.exp-panel');
-  if (!tabs.length) return;
+function initProjectFilter() {
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card-small[data-category]');
+  if (!btns.length) return;
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.tab;
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
 
-      // Deactivate all
-      tabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
+      const filter = btn.dataset.filter;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
       });
-      panels.forEach((p) => p.classList.remove('active'));
-
-      // Activate selected
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      const panel = document.getElementById(target);
-      if (panel) panel.classList.add('active');
     });
   });
 }
@@ -249,6 +242,7 @@ function initContactForm() {
       if (response.ok) {
         showStatus('success', 'Message sent! I\'ll get back to you soon.');
         form.reset();
+        document.dispatchEvent(new CustomEvent('kharne:contact-sent'));
       } else {
         throw new Error('Server error');
       }

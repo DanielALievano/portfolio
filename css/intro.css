@@ -1,0 +1,228 @@
+/* ===================================
+   INTRO OVERLAY
+   Muscular deadlift → burst lines → crack → shatter
+=================================== */
+
+#intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050e1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Radial dark-to-slightly-lighter bg */
+#intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, #0d2240 0%, #050e1a 65%);
+  z-index: 0;
+}
+
+/* ---- Main content ---- */
+#intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: introFadeIn 0.5s ease 0.15s forwards;
+}
+
+@keyframes introFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- SVG canvas ---- */
+#lifter-svg {
+  width: 260px;
+  height: 360px;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(100, 255, 218, 0.2));
+}
+
+/* ---- Burst lines (added via JS) ---- */
+.burst-line {
+  stroke-dashoffset: var(--dash-len, 600);
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+
+/* ---- Energy rings — start invisible, animate on .active ---- */
+.e-ring {
+  opacity: 0;
+  transform-origin: 150px 230px;
+  transform: scale(0.4);
+  transition: none;
+}
+
+#energy-rings.active .e-ring:nth-child(1) {
+  animation: ringPop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 0s forwards;
+}
+#energy-rings.active .e-ring:nth-child(2) {
+  animation: ringPop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 0.12s forwards;
+}
+#energy-rings.active .e-ring:nth-child(3) {
+  animation: ringPop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 0.24s forwards;
+}
+
+@keyframes ringPop {
+  0%   { transform: scale(0.4); opacity: 0.8; }
+  60%  { opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ---- Figure lift (pivots from feet level) ---- */
+#figure-group {
+  transform-origin: 150px 368px;
+  animation: figureRise 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s both;
+}
+
+@keyframes figureRise {
+  0%   { transform: rotate(7deg) translateY(32px) scaleY(0.85); }
+  42%  { transform: rotate(1.5deg) translateY(3px) scaleY(1.02); }
+  68%  { transform: rotate(-1deg) translateY(-6px) scaleY(1.02); }
+  84%  { transform: rotate(0.4deg) translateY(2px) scaleY(1.0); }
+  100% { transform: rotate(0deg) translateY(0) scaleY(1.0); }
+}
+
+/* Barbell rises with the figure */
+#barbell-group {
+  animation: barbellRise 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s both;
+}
+
+@keyframes barbellRise {
+  0%   { transform: translateY(40px); }
+  42%  { transform: translateY(7px); }
+  68%  { transform: translateY(-10px); }
+  84%  { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---- SVG glow burst at peak ---- */
+#lifter-svg.powered {
+  animation: svgGlowBurst 0.55s ease forwards;
+}
+
+@keyframes svgGlowBurst {
+  0%   { filter: drop-shadow(0 0 10px rgba(100,255,218,0.25)); }
+  35%  { filter: drop-shadow(0 0 55px rgba(100,255,218,1))
+                 drop-shadow(0 0 100px rgba(14,165,233,0.7))
+                 drop-shadow(0 0 20px rgba(255,255,255,0.6)); }
+  100% { filter: drop-shadow(0 0 22px rgba(100,255,218,0.5)); }
+}
+
+/* ---- Name + tagline ---- */
+#intro-name {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+  font-weight: 700;
+  color: #e6f1ff;
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(100,255,218,0.3);
+}
+
+#intro-tagline {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  color: #64ffda;
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin: 0;
+}
+
+/* ---- Screen shake ---- */
+#intro-overlay.shaking {
+  animation: screenShake 0.45s ease;
+}
+
+@keyframes screenShake {
+  0%,100% { transform: translate(0,0) rotate(0deg); }
+  10%  { transform: translate(-5px,-2px) rotate(-0.5deg); }
+  20%  { transform: translate(5px, 3px) rotate(0.5deg); }
+  30%  { transform: translate(-4px, 4px) rotate(-0.4deg); }
+  40%  { transform: translate(4px,-4px) rotate(0.4deg); }
+  50%  { transform: translate(-7px, 1px) rotate(-0.5deg); }
+  60%  { transform: translate(7px,-2px) rotate(0.5deg); }
+  70%  { transform: translate(-3px,-5px) rotate(-0.3deg); }
+  80%  { transform: translate(3px, 5px) rotate(0.3deg); }
+  90%  { transform: translate(-1px, 2px) rotate(0deg); }
+}
+
+/* ---- White flash ---- */
+#intro-flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#intro-flash.active {
+  animation: flashBurst 0.45s ease forwards;
+}
+
+@keyframes flashBurst {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* ---- Crack lines SVG ---- */
+#crack-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+#crack-lines.visible { opacity: 1; }
+
+.crack-line {
+  stroke: rgba(255,255,255,0.9);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  transition: stroke-dashoffset 0.38s ease;
+}
+
+.crack-line.sub {
+  stroke: rgba(100,255,218,0.75);
+  stroke-width: 1.2;
+  transition-delay: 0.1s;
+}
+
+#crack-lines.visible .crack-line { stroke-dashoffset: 0; }
+
+/* ---- Shards ---- */
+.shard {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #050e1a;
+  transition: transform 0.8s cubic-bezier(0.55, 0, 1, 0.45),
+              opacity  0.8s ease;
+}
+
+#shard-top    { clip-path: polygon(0% 0%, 100% 0%, 100% 46%, 77% 52%, 54% 46%, 30% 54%, 8% 47%, 0% 55%); }
+#shard-bottom { clip-path: polygon(0% 55%, 8% 47%, 30% 54%, 54% 46%, 77% 52%, 100% 46%, 100% 100%, 0% 100%); }
+#shard-tl     { clip-path: polygon(0% 0%, 22% 0%, 8% 47%, 0% 55%); background: #040c18; }
+#shard-tr     { clip-path: polygon(78% 0%, 100% 0%, 100% 46%, 77% 52%); background: #040c18; }
+
+#intro-overlay.shattering #shard-top    { transform: translateY(-115%) rotate(-3deg);  opacity: 0; }
+#intro-overlay.shattering #shard-bottom { transform: translateY(115%)  rotate(3deg);   opacity: 0; }
+#intro-overlay.shattering #shard-tl     { transform: translate(-130%,-130%) rotate(-22deg); opacity: 0; }
+#intro-overlay.shattering #shard-tr     { transform: translate(130%, -130%) rotate(22deg);  opacity: 0; }

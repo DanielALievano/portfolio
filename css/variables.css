@@ -4,26 +4,36 @@
 =================================== */
 
 :root {
-  /* ---- Color Palette ---- */
-  --color-primary: #64ffda;       /* Accent / highlight (teal) */
-  --color-primary-dark: #00b4d8;  /* Darker accent variant */
-  --color-secondary: #ccd6f6;     /* Light text color */
-  --color-white: #e6f1ff;         /* Brightest text */
+  /* ---- Color Palette (Light theme — default) ---- */
+  --color-primary: #0ea5e9;       /* Accent / highlight (sky blue) */
+  --color-primary-dark: #0284c7;  /* Darker accent variant */
+  --color-secondary: #334155;     /* Body text color */
+  --color-white: #0f172a;         /* Darkest text */
 
-  /* Dark theme (default) */
-  --color-bg: #0a192f;            /* Page background */
-  --color-bg-alt: #112240;        /* Card / slightly lighter bg */
-  --color-bg-nav: rgba(10, 25, 47, 0.92); /* Navbar background */
-  --color-surface: #1d3461;       /* Elevated surface */
-  --color-border: #233554;        /* Border color */
+  --color-bg: #f8fafc;            /* Page background */
+  --color-bg-alt: #ffffff;        /* Card / elevated bg */
+  --color-bg-nav: rgba(248, 250, 252, 0.92); /* Navbar background */
+  --color-surface: #e8edf5;       /* Elevated surface */
+  --color-border: #cbd5e1;        /* Border color */
 
-  --color-text: #8892b0;          /* Body text */
-  --color-text-muted: #495670;    /* Muted / disabled text */
-  --color-heading: #ccd6f6;       /* Section headings */
-  --color-heading-bright: #e6f1ff;/* Bright headings (h1) */
+  --color-text: #475569;          /* Body text */
+  --color-text-muted: #94a3b8;    /* Muted / disabled text */
+  --color-heading: #1e293b;       /* Section headings */
+  --color-heading-bright: #0f172a;/* Bright headings (h1) */
 
   --color-error: #e55353;
   --color-success: #57cc99;
+
+  /* Translucent accent tints */
+  --color-primary-tint: rgba(14, 165, 233, 0.1);
+  --color-primary-tint-sm: rgba(14, 165, 233, 0.05);
+
+  /* ---- Shadows (light) ---- */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+  --shadow-glow: 0 0 20px rgba(14, 165, 233, 0.15);
+  --shadow-primary: 0 4px 20px rgba(14, 165, 233, 0.25);
 
   /* ---- Typography ---- */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -71,13 +81,6 @@
 
   --border-width: 1px;
 
-  /* ---- Shadows ---- */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 20px rgba(100, 255, 218, 0.15);
-  --shadow-primary: 0 4px 20px rgba(100, 255, 218, 0.25);
-
   /* ---- Layout ---- */
   --container-max: 1100px;
   --container-pad: var(--space-6);
@@ -98,26 +101,32 @@
   --z-toast: 2000;
 }
 
-/* ---- Light Theme ---- */
-[data-theme="light"] {
-  --color-bg: #f8fafc;
-  --color-bg-alt: #ffffff;
-  --color-bg-nav: rgba(248, 250, 252, 0.92);
-  --color-surface: #e8edf5;
-  --color-border: #cbd5e1;
+/* ---- Dark Theme ---- */
+[data-theme="dark"] {
+  --color-primary: #64ffda;
+  --color-primary-dark: #00b4d8;
+  --color-secondary: #ccd6f6;
+  --color-white: #e6f1ff;
 
-  --color-text: #475569;
-  --color-text-muted: #94a3b8;
-  --color-heading: #1e293b;
-  --color-heading-bright: #0f172a;
+  --color-bg: #0a192f;
+  --color-bg-alt: #112240;
+  --color-bg-nav: rgba(10, 25, 47, 0.92);
+  --color-surface: #1d3461;
+  --color-border: #233554;
 
-  --color-primary: #0ea5e9;
-  --color-secondary: #334155;
+  --color-text: #8892b0;
+  --color-text-muted: #495670;
+  --color-heading: #ccd6f6;
+  --color-heading-bright: #e6f1ff;
 
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
-  --shadow-glow: 0 0 20px rgba(14, 165, 233, 0.15);
-  --shadow-primary: 0 4px 20px rgba(14, 165, 233, 0.25);
+  --color-primary-tint: rgba(100, 255, 218, 0.1);
+  --color-primary-tint-sm: rgba(100, 255, 218, 0.05);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 20px rgba(100, 255, 218, 0.15);
+  --shadow-primary: 0 4px 20px rgba(100, 255, 218, 0.25);
 }
 
 /* ---- Reduced Motion ---- */

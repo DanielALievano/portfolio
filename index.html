@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Daniel Alievano – Full-Stack Developer Portfolio"
+      content="Daniel Armani Lievano – Full-Stack Developer Portfolio"
     />
-    <meta name="author" content="Daniel Alievano" />
+    <meta name="author" content="Daniel Armani Lievano" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Daniel Alievano | Developer Portfolio" />
+    <meta property="og:title" content="Daniel Armani Lievano | Developer Portfolio" />
     <meta
       property="og:description"
       content="Full-Stack Developer building modern web experiences."
@@ -21,13 +21,13 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel Alievano | Developer Portfolio" />
+    <meta name="twitter:title" content="Daniel Armani Lievano | Developer Portfolio" />
     <meta
       name="twitter:description"
       content="Full-Stack Developer building modern web experiences."
     />
 
-    <title>Daniel Alievano | Developer Portfolio</title>
+    <title>Daniel Armani Lievano | Developer Portfolio</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,11 +48,51 @@
     <link rel="stylesheet" href="./css/variables.css" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/animations.css" />
+    <link rel="stylesheet" href="./css/loader.css" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
   </head>
   <body>
+
+    <!-- ============================
+         LOADING SCREEN
+    ============================= -->
+    <div id="loader-overlay">
+      <div class="loader-grid"></div>
+
+      <!-- Corner brackets -->
+      <div class="loader-corner loader-corner--tl"></div>
+      <div class="loader-corner loader-corner--tr"></div>
+      <div class="loader-corner loader-corner--bl"></div>
+      <div class="loader-corner loader-corner--br"></div>
+
+      <!-- Pop-up badge -->
+      <div class="loader-popup">
+        <span>Claude let em in<span class="popup-cursor"></span></span>
+      </div>
+
+      <!-- Spinner -->
+      <div class="loader-rings">
+        <span></span>
+        <div class="loader-core">
+          <div class="loader-core-dot"></div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="loader-content">
+        <div class="loader-headline">Initializing</div>
+        <div class="loader-sub">Daniel A. Lievano</div>
+      </div>
+
+      <!-- Progress -->
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-fill" id="loader-bar-fill"></div>
+      </div>
+      <div class="loader-percent" id="loader-percent">0%</div>
+    </div>
+
     <!-- ============================
          NAVIGATION
     ============================= -->
@@ -65,6 +105,7 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="#home" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
@@ -95,7 +136,7 @@
         <div class="container">
           <div class="hero-content">
             <p class="hero-greeting animate-fade-up">Hi, my name is</p>
-            <h1 class="hero-name animate-fade-up delay-1">Daniel Alievano.</h1>
+            <h1 class="hero-name animate-fade-up delay-1">Daniel Armani Lievano.</h1>
             <h2 class="hero-tagline animate-fade-up delay-2">
               I build things for the web.
             </h2>
@@ -108,6 +149,9 @@
               <a href="#projects" class="btn btn-primary">View My Work</a>
               <a href="#contact" class="btn btn-outline">Get In Touch</a>
             </div>
+            <p class="hero-secret animate-fade-up delay-4">
+              feel free to look around — there might be something hidden here.
+            </p>
           </div>
 
           <div class="hero-visual animate-fade-left delay-2">
@@ -119,12 +163,12 @@
                 <span class="code-filename">portfolio.js</span>
               </div>
               <pre class="code-content"><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = {
-  <span class="code-prop">name</span>: <span class="code-string">'Daniel Alievano'</span>,
-  <span class="code-prop">role</span>: <span class="code-string">'Full-Stack Developer'</span>,
-  <span class="code-prop">location</span>: <span class="code-string">'Your City, State'</span>,
+  <span class="code-prop">name</span>: <span class="code-string">'Daniel Armani Lievano'</span>,
+  <span class="code-prop">role</span>: <span class="code-string">'Full-Stack Software Engineer'</span>,
+  <span class="code-prop">location</span>: <span class="code-string">'Austin, TX'</span>,
   <span class="code-prop">skills</span>: [
-    <span class="code-string">'React'</span>, <span class="code-string">'Node.js'</span>,
-    <span class="code-string">'TypeScript'</span>, <span class="code-string">'Python'</span>
+    <span class="code-string">'Java'</span>, <span class="code-string">'Python'</span>,
+    <span class="code-string">'C#'</span>, <span class="code-string">'React'</span>
   ],
   <span class="code-prop">openToWork</span>: <span class="code-bool">true</span>
 };</code></pre>
@@ -153,39 +197,113 @@
           <div class="about-grid">
             <div class="about-text">
               <p>
-                Hello! I'm Daniel, a developer passionate about creating things
-                that live on the internet. My interest in web development started
-                back in <!-- YEAR --> when I decided to tinker with custom themes —
-                turns out hacking together code taught me a lot about HTML &amp; CSS!
+                Hello! I'm Daniel, a full-stack software engineer based in Austin, TX.
+                I graduated from Florida International University with a B.S. in
+                Computer Science in 2025, and I'm currently working at Dell Technologies
+                as a Full-Stack Software Engineer I.
               </p>
               <p>
-                Fast-forward to today, and I've had the privilege of working on a
-                variety of projects ranging from <!-- description of past work -->.
-                My main focus these days is building accessible, inclusive products
-                and digital experiences.
+                I've built everything from geolocation-based mobile platforms to
+                AI-driven enterprise applications. I co-founded BuzzFinder, a startup
+                that grew to 1,000+ active users and secured $10,000 in seed funding.
+                My focus is backend development, full-stack web apps, and AI/ML integration.
               </p>
-              <p>
-                When I'm not at the computer, I'm usually
-                <!-- hobbies/interests -->.
-              </p>
-
               <p class="about-currently">
-                <strong>Currently:</strong> Open to full-time opportunities and
-                freelance projects.
+                <strong>Currently:</strong> Full-Stack Software Engineer I at Dell Technologies,
+                open to exciting side projects and collaborations.
               </p>
             </div>
 
-            <div class="about-image-wrapper">
+            <div class="about-image-wrapper animate-fade-left">
               <div class="about-image-container">
                 <img
                   src="./assets/images/profile.jpg"
-                  alt="Daniel Alievano"
+                  alt="Daniel Armani Lievano"
                   class="about-image"
-                  loading="lazy"
                 />
                 <div class="about-image-overlay"></div>
               </div>
               <div class="about-image-frame"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           SERVICES SECTION
+      ============================= -->
+      <section class="services section" id="services">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="section-number">02.</span> What I Do
+          </h2>
+
+          <div class="services-grid">
+            <div class="service-card animate-fade-up">
+              <div class="service-icon">
+                <i class="fa-solid fa-server"></i>
+              </div>
+              <h3 class="service-title">Backend Development</h3>
+              <p class="service-description">
+                Building scalable, performant backend services and APIs using Java (Spring Boot),
+                Python (Flask), and C#. Focus on clean architecture, security, and reliability.
+              </p>
+            </div>
+
+            <div class="service-card animate-fade-up delay-1">
+              <div class="service-icon">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <h3 class="service-title">Full-Stack Web Apps</h3>
+              <p class="service-description">
+                End-to-end web application development from database design to responsive UI,
+                delivering complete product experiences from MVP to production.
+              </p>
+            </div>
+
+            <div class="service-card animate-fade-up delay-2">
+              <div class="service-icon">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h3 class="service-title">AI / ML Integration</h3>
+              <p class="service-description">
+                Integrating machine learning models into production applications using PyTorch
+                and Python, from data pipelines to real-time inference endpoints.
+              </p>
+            </div>
+
+            <div class="service-card animate-fade-up delay-3">
+              <div class="service-icon">
+                <i class="fa-solid fa-plug"></i>
+              </div>
+              <h3 class="service-title">API Design</h3>
+              <p class="service-description">
+                Designing and building RESTful APIs with proper authentication, rate limiting,
+                and documentation — built to be consumed by web, mobile, and third-party clients.
+              </p>
+            </div>
+
+            <div class="service-card animate-fade-up delay-4">
+              <div class="service-icon">
+                <i class="fa-solid fa-code-branch"></i>
+              </div>
+              <h3 class="service-title">CI/CD &amp; DevOps</h3>
+              <p class="service-description">
+                Setting up automated pipelines via GitLab CI/CD with code quality gates,
+                security scanning (Snyk, SonarQube), and reliable deployment workflows.
+              </p>
+            </div>
+
+            <div class="service-card animate-fade-up delay-5">
+              <div class="service-icon">
+                <i class="fa-brands fa-swift"></i>
+              </div>
+              <h3 class="service-title">Mobile Development</h3>
+              <p class="service-description">
+                Building native iOS applications with Swift, backed by real-time Firebase
+                databases — from geolocation features to full product lifecycle management.
+              </p>
             </div>
           </div>
         </div>
@@ -197,99 +315,101 @@
       <section class="skills section" id="skills">
         <div class="container">
           <h2 class="section-title">
-            <span class="section-number">02.</span> Skills &amp; Technologies
+            <span class="section-number">03.</span> Skills &amp; Technologies
           </h2>
 
-          <div class="skills-grid">
-            <div class="skill-category">
-              <h3 class="skill-category-title">
-                <i class="fa-solid fa-code"></i> Frontend
-              </h3>
-              <ul class="skill-list">
-                <li class="skill-item">
-                  <i class="fa-brands fa-html5"></i> HTML5
-                </li>
-                <li class="skill-item">
-                  <i class="fa-brands fa-css3-alt"></i> CSS3 / Sass
-                </li>
-                <li class="skill-item">
-                  <i class="fa-brands fa-js"></i> JavaScript (ES6+)
-                </li>
-                <li class="skill-item">
-                  <i class="fa-brands fa-react"></i> React
-                </li>
-                <li class="skill-item">
-                  <i class="fa-solid fa-wind"></i> Tailwind CSS
-                </li>
-                <li class="skill-item">TypeScript</li>
-                <li class="skill-item">Next.js</li>
-              </ul>
+          <div class="skill-bars-grid">
+            <div class="skill-bars-col">
+              <h3 class="skill-bars-heading">Languages &amp; Frameworks</h3>
+
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>Java (Spring Boot)</span><span>90%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="90"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>JavaScript</span><span>85%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="85"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>Python (Flask)</span><span>85%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="85"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>React</span><span>80%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="80"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>C# / .NET</span><span>80%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="80"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>C++</span><span>75%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="75"></div></div>
+              </div>
             </div>
 
-            <div class="skill-category">
-              <h3 class="skill-category-title">
-                <i class="fa-solid fa-server"></i> Backend
-              </h3>
-              <ul class="skill-list">
-                <li class="skill-item">
-                  <i class="fa-brands fa-node-js"></i> Node.js
-                </li>
-                <li class="skill-item">Express.js</li>
-                <li class="skill-item">
-                  <i class="fa-brands fa-python"></i> Python
-                </li>
-                <li class="skill-item">REST APIs</li>
-                <li class="skill-item">GraphQL</li>
-                <li class="skill-item">PostgreSQL</li>
-                <li class="skill-item">MongoDB</li>
-              </ul>
-            </div>
+            <div class="skill-bars-col">
+              <h3 class="skill-bars-heading">Data, AI &amp; Tools</h3>
 
-            <div class="skill-category">
-              <h3 class="skill-category-title">
-                <i class="fa-solid fa-toolbox"></i> Tools &amp; DevOps
-              </h3>
-              <ul class="skill-list">
-                <li class="skill-item">
-                  <i class="fa-brands fa-git-alt"></i> Git &amp; GitHub
-                </li>
-                <li class="skill-item">
-                  <i class="fa-brands fa-docker"></i> Docker
-                </li>
-                <li class="skill-item">
-                  <i class="fa-brands fa-aws"></i> AWS
-                </li>
-                <li class="skill-item">CI/CD Pipelines</li>
-                <li class="skill-item">Vercel / Netlify</li>
-                <li class="skill-item">Linux / Bash</li>
-              </ul>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>SQL</span><span>85%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="85"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>MongoDB / NoSQL</span><span>80%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="80"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>PyTorch / ML</span><span>70%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="70"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>Git / GitLab CI/CD</span><span>90%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="90"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>Firebase</span><span>78%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="78"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-label"><span>OpenCV</span><span>72%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-percent="72"></div></div>
+              </div>
             </div>
           </div>
 
           <!-- Tech logos strip -->
           <div class="tech-strip">
             <div class="tech-strip-inner">
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">TypeScript</span>
-              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Java</span>
               <span class="tech-badge">Python</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">Docker</span>
-              <span class="tech-badge">AWS</span>
-              <span class="tech-badge">Next.js</span>
-              <span class="tech-badge">GraphQL</span>
-              <span class="tech-badge">Tailwind</span>
+              <span class="tech-badge">C#</span>
+              <span class="tech-badge">C++</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Spring Boot</span>
+              <span class="tech-badge">Flask</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">NestJS</span>
+              <span class="tech-badge">Prisma</span>
+              <span class="tech-badge">Swift</span>
+              <span class="tech-badge">MongoDB</span>
+              <span class="tech-badge">PyTorch</span>
+              <span class="tech-badge">GitLab</span>
               <!-- Duplicate for infinite scroll -->
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">TypeScript</span>
-              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Java</span>
               <span class="tech-badge">Python</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">Docker</span>
-              <span class="tech-badge">AWS</span>
-              <span class="tech-badge">Next.js</span>
-              <span class="tech-badge">GraphQL</span>
-              <span class="tech-badge">Tailwind</span>
+              <span class="tech-badge">C#</span>
+              <span class="tech-badge">C++</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Spring Boot</span>
+              <span class="tech-badge">Flask</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">NestJS</span>
+              <span class="tech-badge">Prisma</span>
+              <span class="tech-badge">Swift</span>
+              <span class="tech-badge">MongoDB</span>
+              <span class="tech-badge">PyTorch</span>
+              <span class="tech-badge">GitLab</span>
             </div>
           </div>
         </div>
@@ -301,17 +421,112 @@
       <section class="projects section" id="projects">
         <div class="container">
           <h2 class="section-title">
-            <span class="section-number">03.</span> Featured Projects
+            <span class="section-number">04.</span> Featured Projects
           </h2>
 
           <!-- Featured Projects (large cards) -->
           <div class="featured-projects">
-            <!-- Project 1 -->
+            <!-- Project 1: ClaudePM -->
             <article class="project-card featured">
               <div class="project-image-wrapper">
                 <img
-                  src="./assets/images/project-1.png"
-                  alt="Project One Screenshot"
+                  src="./assets/images/claude-pm.jpg"
+                  alt="ClaudePM Screenshot"
+                  class="project-image"
+                  loading="lazy"
+                />
+                <div class="project-image-overlay">
+                  <a
+                    href="https://github.com/DanielALievano/ClaudePM"
+                    class="project-link-icon"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="View source code"
+                  >
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="project-info">
+                <p class="project-label">Featured Project</p>
+                <h3 class="project-title">ClaudePM</h3>
+                <div class="project-description-card">
+                  <p>
+                    A Python-based agentic system that orchestrates a multi-step Claude
+                    tool-use loop to sync tickets from GitHub or GitLab into Jira —
+                    handling create, update, and deduplication autonomously. Features a
+                    production-ready FastAPI backend with JWT auth, TTL caching,
+                    APScheduler-driven periodic sync, Prometheus metrics, and a GitHub
+                    Actions CI pipeline with 90% test coverage.
+                  </p>
+                </div>
+                <ul class="project-tech-list">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>Claude API</li>
+                  <li>GitHub Actions</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/DanielALievano/ClaudePM" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: ASL Translator (reversed) -->
+            <article class="project-card featured reverse">
+              <div class="project-image-wrapper">
+                <img
+                  src="./assets/images/asl-translator.jpg"
+                  alt="ASL Translator Screenshot"
+                  class="project-image"
+                  loading="lazy"
+                />
+                <div class="project-image-overlay">
+                  <a href="#" class="project-link-icon" target="_blank" rel="noopener" aria-label="View live demo">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="#" class="project-link-icon" target="_blank" rel="noopener" aria-label="View source code">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="project-info">
+                <p class="project-label">Featured Project</p>
+                <h3 class="project-title">ASL Translator</h3>
+                <div class="project-description-card">
+                  <p>
+                    Real-time American Sign Language translator using Python
+                    OpenCV for computer vision, integrated with a React frontend
+                    via a Flask API. Hosted on a live domain with a custom
+                    MongoDB database backing the computer vision pipeline.
+                  </p>
+                </div>
+                <ul class="project-tech-list">
+                  <li>Python</li>
+                  <li>OpenCV</li>
+                  <li>React</li>
+                  <li>Flask</li>
+                  <li>MongoDB</li>
+                </ul>
+                <div class="project-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                  <a href="#" target="_blank" rel="noopener" aria-label="Live Demo">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Stock Predictor -->
+            <article class="project-card featured">
+              <div class="project-image-wrapper">
+                <img
+                  src="./assets/images/stock-predictor.png"
+                  alt="Stock Predictor Screenshot"
                   class="project-image"
                   loading="lazy"
                 />
@@ -338,70 +553,22 @@
               </div>
               <div class="project-info">
                 <p class="project-label">Featured Project</p>
-                <h3 class="project-title">Project One Title</h3>
+                <h3 class="project-title">Stock Predictor</h3>
                 <div class="project-description-card">
                   <p>
-                    A brief, compelling description of what this project does,
-                    the problem it solves, and why it's impressive. Keep it to
-                    2-3 sentences max.
+                    A stock price prediction algorithm that won recognition at a
+                    college-wide coding competition. Integrates machine learning
+                    models with real financial data to provide actionable
+                    insights for investors.
                   </p>
                 </div>
                 <ul class="project-tech-list">
-                  <li>React</li>
-                  <li>Node.js</li>
-                  <li>PostgreSQL</li>
-                  <li>AWS</li>
+                  <li>C++</li>
+                  <li>Python</li>
                 </ul>
                 <div class="project-links">
                   <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a href="#" target="_blank" rel="noopener" aria-label="Live Demo">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 2 (reversed) -->
-            <article class="project-card featured reverse">
-              <div class="project-image-wrapper">
-                <img
-                  src="./assets/images/project-2.png"
-                  alt="Project Two Screenshot"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <div class="project-image-overlay">
-                  <a href="#" class="project-link-icon" target="_blank" rel="noopener" aria-label="View live demo">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                  <a href="#" class="project-link-icon" target="_blank" rel="noopener" aria-label="View source code">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <div class="project-info">
-                <p class="project-label">Featured Project</p>
-                <h3 class="project-title">Project Two Title</h3>
-                <div class="project-description-card">
-                  <p>
-                    Another great project description here. Highlight the
-                    impact, scale, or unique technical challenge you overcame.
-                  </p>
-                </div>
-                <ul class="project-tech-list">
-                  <li>Next.js</li>
-                  <li>TypeScript</li>
-                  <li>Prisma</li>
-                  <li>Vercel</li>
-                </ul>
-                <div class="project-links">
-                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a href="#" target="_blank" rel="noopener" aria-label="Live Demo">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   </a>
                 </div>
               </div>
@@ -409,34 +576,37 @@
           </div>
 
           <!-- Other Projects (small cards) -->
-          <h3 class="other-projects-title">Other Noteworthy Projects</h3>
+          <div class="other-projects-header">
+            <h3 class="other-projects-title">Other Noteworthy Projects</h3>
+            <div class="filter-buttons" role="group" aria-label="Filter projects">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="ml-ai">ML / AI</button>
+              <button class="filter-btn" data-filter="full-stack">Full-Stack</button>
+              <button class="filter-btn" data-filter="systems">Systems</button>
+            </div>
+          </div>
           <div class="other-projects-grid">
-            <!-- Repeat this card as needed -->
-            <article class="project-card-small">
+            <article class="project-card-small" data-category="ml-ai">
               <div class="project-card-header">
                 <i class="fa-solid fa-folder-open card-folder-icon"></i>
                 <div class="project-card-links">
                   <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
                   </a>
-                  <a href="#" target="_blank" rel="noopener" aria-label="Live">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
                 </div>
               </div>
-              <h3 class="card-title">Project Name</h3>
+              <h3 class="card-title">Stock Predictor</h3>
               <p class="card-description">
-                Short description of this project — what it does and what
-                makes it interesting or useful.
+                Stock price prediction algorithm that won recognition at a college-wide
+                coding competition. Integrates ML models with real financial data.
               </p>
               <ul class="card-tech-list">
-                <li>React</li>
-                <li>Firebase</li>
-                <li>Tailwind</li>
+                <li>C++</li>
+                <li>Python</li>
               </ul>
             </article>
 
-            <article class="project-card-small">
+            <article class="project-card-small" data-category="ml-ai">
               <div class="project-card-header">
                 <i class="fa-solid fa-folder-open card-folder-icon"></i>
                 <div class="project-card-links">
@@ -448,39 +618,81 @@
                   </a>
                 </div>
               </div>
-              <h3 class="card-title">CLI Tool</h3>
+              <h3 class="card-title">ASL Translator</h3>
               <p class="card-description">
-                A command-line utility that automates repetitive development
-                tasks and saves hours of manual work per week.
+                Real-time ASL translator using Python OpenCV + Flask API, hosted live
+                with a MongoDB-backed computer vision pipeline.
               </p>
               <ul class="card-tech-list">
                 <li>Python</li>
-                <li>Click</li>
-                <li>Rich</li>
+                <li>OpenCV</li>
+                <li>Flask</li>
+                <li>React</li>
               </ul>
             </article>
 
-            <article class="project-card-small">
+            <article class="project-card-small" data-category="ml-ai">
+              <div class="project-card-header">
+                <i class="fa-solid fa-folder-open card-folder-icon"></i>
+                <div class="project-card-links">
+                  <a href="https://github.com/DanielALievano/ClaudePM" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="card-title">ClaudePM</h3>
+              <p class="card-description">
+                Agentic system syncing GitHub/GitLab tickets into Jira via Claude tool-use loop.
+                FastAPI backend with JWT auth, APScheduler sync, and 90% CI test coverage.
+              </p>
+              <ul class="card-tech-list">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>Claude API</li>
+                <li>GitHub Actions</li>
+              </ul>
+            </article>
+
+            <article class="project-card-small" data-category="full-stack">
               <div class="project-card-header">
                 <i class="fa-solid fa-folder-open card-folder-icon"></i>
                 <div class="project-card-links">
                   <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
                   </a>
-                  <a href="#" target="_blank" rel="noopener" aria-label="Live">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+              </div>
+              <h3 class="card-title">Track Your Impact</h3>
+              <p class="card-description">
+                Cross-platform sustainability tracking app published to iOS App Store and Google Play.
+                NestJS + Prisma ORM backend with token-based auth (access/refresh) for web and mobile.
+              </p>
+              <ul class="card-tech-list">
+                <li>NestJS</li>
+                <li>Prisma</li>
+                <li>MySQL</li>
+                <li>React</li>
+                <li>Swift</li>
+              </ul>
+            </article>
+
+            <article class="project-card-small" data-category="full-stack">
+              <div class="project-card-header">
+                <i class="fa-solid fa-folder-open card-folder-icon"></i>
+                <div class="project-card-links">
+                  <a href="#" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
                   </a>
                 </div>
               </div>
-              <h3 class="card-title">API Service</h3>
+              <h3 class="card-title">Grocery Ledger</h3>
               <p class="card-description">
-                A RESTful API with authentication, rate limiting, and
-                comprehensive documentation for third-party integrations.
+                Led a team of 5 to build a live-service grocery web app with a
+                real-time, persistent shopping cart and full multi-user support.
               </p>
               <ul class="card-tech-list">
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>JWT</li>
+                <li>Java</li>
+                <li>React</li>
               </ul>
             </article>
           </div>
@@ -493,115 +705,97 @@
       <section class="experience section" id="experience">
         <div class="container">
           <h2 class="section-title">
-            <span class="section-number">04.</span> Experience
+            <span class="section-number">05.</span> Experience
           </h2>
 
-          <div class="experience-layout">
-            <!-- Tab list -->
-            <div class="exp-tabs" role="tablist">
-              <button
-                class="exp-tab active"
-                role="tab"
-                aria-selected="true"
-                data-tab="company-1"
-              >
-                Company One
-              </button>
-              <button
-                class="exp-tab"
-                role="tab"
-                aria-selected="false"
-                data-tab="company-2"
-              >
-                Company Two
-              </button>
-              <button
-                class="exp-tab"
-                role="tab"
-                aria-selected="false"
-                data-tab="company-3"
-              >
-                Freelance
-              </button>
-              <div class="tab-indicator"></div>
-            </div>
+          <div class="timeline">
 
-            <!-- Tab panels -->
-            <div class="exp-panels">
-              <div class="exp-panel active" id="company-1" role="tabpanel">
-                <h3 class="exp-title">
-                  Software Engineer
-                  <span class="exp-company">
-                    @ <a href="#" target="_blank" rel="noopener">Company One</a>
-                  </span>
-                </h3>
-                <p class="exp-date">January 2024 – Present</p>
+            <div class="timeline-item animate-fade-up">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-date">August 2025 – Present</span>
+                <h3 class="timeline-title">Full-Stack Software Engineer I</h3>
+                <p class="timeline-company">
+                  <a href="https://dell.com" target="_blank" rel="noopener">Dell Technologies</a>
+                  &nbsp;·&nbsp; Austin, TX
+                </p>
                 <ul class="exp-list">
                   <li>
-                    Built and shipped feature X that improved user retention
-                    by Y%.
+                    Ship regular frontend accessibility fixes and backend feature optimizations
+                    across 9 industry-standard repositories, ensuring compliance and performance
+                    at enterprise scale.
                   </li>
                   <li>
-                    Led migration of legacy system to modern tech stack,
-                    reducing load times by 40%.
+                    Own and maintain comprehensive test suites spanning all 9 repos, writing
+                    and managing test cases to uphold code quality via SonarQube, Snyk, and
+                    CI/CD pipelines in GitLab.
                   </li>
                   <li>
-                    Collaborated with design and product teams to deliver
-                    accessible, responsive UI components.
-                  </li>
-                  <li>
-                    Mentored 2 junior developers and conducted code reviews
-                    to maintain code quality standards.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-panel" id="company-2" role="tabpanel">
-                <h3 class="exp-title">
-                  Junior Developer
-                  <span class="exp-company">
-                    @ <a href="#" target="_blank" rel="noopener">Company Two</a>
-                  </span>
-                </h3>
-                <p class="exp-date">June 2022 – December 2023</p>
-                <ul class="exp-list">
-                  <li>
-                    Developed RESTful APIs consumed by mobile and web
-                    clients serving 50k+ users.
-                  </li>
-                  <li>
-                    Implemented CI/CD pipelines using GitHub Actions,
-                    cutting deployment time from 1hr to 8 minutes.
-                  </li>
-                  <li>
-                    Optimized database queries, reducing average API response
-                    time by 60%.
-                  </li>
-                </ul>
-              </div>
-
-              <div class="exp-panel" id="company-3" role="tabpanel">
-                <h3 class="exp-title">
-                  Freelance Developer
-                  <span class="exp-company">@ Self-Employed</span>
-                </h3>
-                <p class="exp-date">2021 – Present</p>
-                <ul class="exp-list">
-                  <li>
-                    Delivered 10+ websites and web applications for small
-                    businesses and startups.
-                  </li>
-                  <li>
-                    Managed full project lifecycle from requirements gathering
-                    to deployment and maintenance.
-                  </li>
-                  <li>
-                    Built e-commerce solutions integrating Stripe, Shopify,
-                    and custom payment flows.
+                    Serve as a first responder for DevOps crisis management, triaging production
+                    incidents, coordinating hotfixes, and restoring service stability under tight SLAs.
                   </li>
                 </ul>
               </div>
             </div>
+
+            <div class="timeline-item animate-fade-up delay-1">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-date">November 2023 – August 2024</span>
+                <h3 class="timeline-title">Tech Founder</h3>
+                <p class="timeline-company">BuzzFinder Inc. (Since Shutdown) &nbsp;·&nbsp; Miami, FL</p>
+                <ul class="exp-list">
+                  <li>
+                    Founded BuzzFinder, a mobile app connecting users with local bar deals;
+                    secured $10,000 in angel funding from local Miami investors.
+                  </li>
+                  <li>
+                    Led development using Swift, Firebase, and React, launching the app to
+                    over 1,000 active users across South Florida.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item animate-fade-up delay-2">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-date">May 2024 – August 2024</span>
+                <h3 class="timeline-title">Software Engineering Intern — FIU Ambassador</h3>
+                <p class="timeline-company">
+                  <a href="https://dell.com" target="_blank" rel="noopener">Dell Technologies</a>
+                  &nbsp;·&nbsp; Austin, TX
+                </p>
+                <ul class="exp-list">
+                  <li>
+                    Created a webpart application using C#, JavaScript, GitLab, Snyk, SonarQube,
+                    and Jira that streamlines frontend creation through a Google Extension with
+                    a team of 10.
+                  </li>
+                  <li>
+                    Personally responsible for implementation of components and tests, resulting
+                    in a 50% increase in web page creation speed, saving approximately one week
+                    per webpage.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item animate-fade-up delay-3">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-date">May 2022 – August 2022</span>
+                <h3 class="timeline-title">Analytics Engineering Intern</h3>
+                <p class="timeline-company">Adato Analytics Inc. &nbsp;·&nbsp; Miami, FL</p>
+                <ul class="exp-list">
+                  <li>
+                    Learned SQL under a Sr. Analytics Engineer, building data pipelines using
+                    SQL and NoSQL to support visualizations created in Looker BI Tool.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -612,7 +806,7 @@
       <section class="contact section" id="contact">
         <div class="container">
           <h2 class="section-title centered">
-            <span class="section-number">05.</span> Get In Touch
+            <span class="section-number">06.</span> Get In Touch
           </h2>
 
           <div class="contact-layout">
@@ -624,17 +818,17 @@
               </p>
 
               <div class="contact-details">
-                <a href="mailto:Danielsanistheman@gmail.com" class="contact-detail-item">
+                <a href="mailto:Dliev004@gmail.com" class="contact-detail-item">
                   <i class="fa-solid fa-envelope"></i>
-                  Danielsanistheman@gmail.com
+                  Dliev004@gmail.com
                 </a>
                 <a href="https://github.com/DanielALievano" target="_blank" rel="noopener" class="contact-detail-item">
                   <i class="fa-brands fa-github"></i>
                   github.com/DanielALievano
                 </a>
-                <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener" class="contact-detail-item">
+                <a href="https://linkedin.com/in/daniel-lievano" target="_blank" rel="noopener" class="contact-detail-item">
                   <i class="fa-brands fa-linkedin"></i>
-                  linkedin.com/in/your-profile
+                  linkedin.com/in/daniel-lievano
                 </a>
               </div>
             </div>
@@ -721,7 +915,7 @@
             <i class="fa-brands fa-github"></i>
           </a>
           <a
-            href="https://linkedin.com/in/your-profile"
+            href="https://linkedin.com/in/daniel-lievano"
             target="_blank"
             rel="noopener"
             aria-label="LinkedIn"
@@ -730,16 +924,7 @@
             <i class="fa-brands fa-linkedin-in"></i>
           </a>
           <a
-            href="https://twitter.com/your-handle"
-            target="_blank"
-            rel="noopener"
-            aria-label="Twitter / X"
-            class="social-link"
-          >
-            <i class="fa-brands fa-x-twitter"></i>
-          </a>
-          <a
-            href="mailto:Danielsanistheman@gmail.com"
+            href="mailto:Dliev004@gmail.com"
             aria-label="Email"
             class="social-link"
           >
@@ -749,11 +934,11 @@
 
         <p class="footer-credit">
           Designed &amp; Built by
-          <a href="#home">Daniel Alievano</a>
+          <a href="#home">Daniel Armani Lievano</a>
         </p>
 
         <p class="footer-copy">
-          &copy; <span id="footer-year"></span> Daniel Alievano. All rights reserved.
+          &copy; <span id="footer-year"></span> Daniel Armani Lievano. All rights reserved.
         </p>
       </div>
     </footer>
@@ -764,7 +949,9 @@
     </button>
 
     <!-- Scripts -->
+    <script src="./js/loader.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/animations.js"></script>
+    <script src="./js/kharne.js"></script>
   </body>
 </html>
